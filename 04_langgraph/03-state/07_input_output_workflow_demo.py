@@ -12,6 +12,7 @@
 问题：大模型中的“幻觉”是什么意思？
 """
 import time
+from textwrap import dedent
 from typing import TypedDict
 
 from langgraph.constants import START, END
@@ -93,13 +94,15 @@ def final_answer_node(state: SearchState):
 
     # 2. 模拟调用大模型
     time.sleep(2)
-    final_answer = f"""
-final_answer_node🤖【AI助手总结】：
-答案:
-{rag_result}
-{web_search_result}
-需要我教你如何降低模型的幻觉率吗❓
-"""
+    final_answer = dedent("""\
+        final_answer_node🤖【AI助手总结】：
+        答案:
+        {rag_result}
+        {web_search_result}
+        需要我教你如何降低模型的幻觉率吗❓""").format(
+        rag_result=rag_result,
+        web_search_result=web_search_result,
+    )
 
     # 3. 将搜索结果写入到state图状态中
     print("final_answer_node【AI助手的最终回答】回答生成结束")

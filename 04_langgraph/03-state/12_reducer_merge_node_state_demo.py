@@ -1,6 +1,7 @@
 """
 目标：并行执行与状态合并
 """
+from textwrap import dedent
 import operator
 import time
 from typing import TypedDict, List, Annotated
@@ -76,14 +77,14 @@ def final_answer_node(state: MyState):
 
     # 2. 模拟调用大模型
     time.sleep(2)
-    final_answer = f"""
-final_answer_node🤖【AI助手总结】：
-问题:{query}
-答案:
-{rag_result}
-{web_search_result}
-需要我教你如何降低模型的幻觉率吗❓
-"""
+    final_answer = dedent(f"""\
+        final_answer_node🤖【AI助手总结】：
+        问题:{query}
+        答案:
+        {rag_result}
+        {web_search_result}
+        需要我教你如何降低模型的幻觉率吗❓
+    """)
 
     # 3. 将搜索结果写入到state图状态中
     print("final_answer_node【AI助手的最终回答】回答生成结束")
